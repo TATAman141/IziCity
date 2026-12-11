@@ -1,0 +1,15 @@
+.search-window .search-fields {
+    grid-template-columns:
+        minmax(130px, 1.1fr) minmax(125px, 1fr) minmax(125px, 1fr) minmax(110px, 0.9fr)
+        minmax(110px, 0.9fr) minmax(110px, 0.9fr) 110px;
+}
+@media (max-width: 1050px) {
+    .search-window .search-fields {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (max-width: 700px) {
+    .search-window .search-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+}

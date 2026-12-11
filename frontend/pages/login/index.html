@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru" data-i18n-title="page.loginTitle">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#183b32" />
+        <title>Вход — iziCity</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../styles/base.css" />
+        <link rel="stylesheet" href="../styles/main.css" />
+        <link rel="stylesheet" href="../styles/auth-image.css" />
+        <link rel="stylesheet" href="../styles/auth-text.css" />
+        <link rel="stylesheet" href="../styles/language-switcher.css" />
+        <link rel="stylesheet" href="../styles/responsive.css" />
+        <link rel="stylesheet" href="../styles/animations.css" />
+        <script type="module" src="../js/auth.js"></script>
+    </head>
+    <body>
+        <main class="auth-page">
+            <span class="language-switcher auth-language" data-language-switcher></span>
+            <section class="auth-visual">
+                <a class="auth-brand" href="/">⌂ IZICITY</a>
+                <div class="auth-message">
+                    <h1 id="auth-heading" data-i18n-html="auth.loginHeading">
+                        Дом начинается<br />с правильного адреса.
+                    </h1>
+                    <p id="auth-description" data-i18n="auth.loginDescription">
+                        Войдите, чтобы публиковать объявления и управлять ими.
+                    </p>
+                </div>
+                <span class="auth-caption" data-i18n="auth.caption"
+                    >НЕДВИЖИМОСТЬ ДЛЯ ЖИЗНИ И БИЗНЕСА · КАЗАХСТАН</span
+                >
+            </section>
+            <section class="auth-side">
+                <form class="auth-form" id="auth-form">
+                    <h2 id="auth-title" data-i18n="auth.loginTitle">Войти</h2>
+                    <p class="auth-subtitle" id="auth-subtitle" data-i18n="auth.loginSubtitle">
+                        Используйте email и пароль вашего аккаунта iziCity.
+                    </p>
+                    <p class="auth-error" id="auth-error" role="alert"></p>
+                    <label id="name-field" hidden data-i18n="auth.name"
+                        >Имя
+                        <input
+                            name="name"
+                            autocomplete="name"
+                            minlength="2"
+                            data-i18n-placeholder="auth.namePlaceholder"
+                            placeholder="Ваше имя"
+                        />
+                    </label>
+                    <label data-i18n="auth.email"
+                        >Email
+                        <input
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            required
+                            placeholder="name@example.com"
+                        />
+                    </label>
+                    <label data-i18n="auth.password"
+                        >Пароль
+                        <span class="password-control">
+                            <input
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                required
+                                minlength="8"
+                                data-i18n-placeholder="auth.passwordLoginPlaceholder"
+                                placeholder="Введите пароль"
+                            />
+                            <button
+                                class="password-toggle"
+                                type="button"
+                                data-password-toggle
+                                aria-label="Показать пароль"
+                                data-i18n-aria-label="auth.showPassword"
+                                aria-pressed="false"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M2.5 12s3.4-5.5 9.5-5.5S21.5 12 21.5 12 18.1 17.5 12 17.5 2.5 12 2.5 12Z"
+                                    />
+                                    <circle cx="12" cy="12" r="2.5" />
+                                </svg>
+                            </button>
+                        </span>
+                    </label>
+                    <label id="password-confirmation-field" hidden data-i18n="auth.confirmPassword"
+                        >Повторите пароль
+                        <span class="password-control">
+                            <input
+                                name="passwordConfirmation"
+                                type="password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                data-i18n-placeholder="auth.confirmPasswordPlaceholder"
+                                placeholder="Повторите пароль"
+                            />
+                            <button
+                                class="password-toggle"
+                                type="button"
+                                data-password-toggle
+                                aria-label="Показать пароль"
+                                data-i18n-aria-label="auth.showPassword"
+                                aria-pressed="false"
+                            >
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M2.5 12s3.4-5.5 9.5-5.5S21.5 12 21.5 12 18.1 17.5 12 17.5 2.5 12 2.5 12Z"
+                                    />
+                                    <circle cx="12" cy="12" r="2.5" />
+                                </svg>
+                            </button>
+                        </span>
+                    </label>
+                    <button class="auth-submit" type="submit" data-i18n="auth.loginTitle">
+                        Войти
+                    </button>
+                    <p class="auth-switch">
+                        <span id="auth-switch-label" data-i18n="auth.noAccount">Нет аккаунта?</span>
+                        <button type="button" id="auth-toggle" data-i18n="auth.create">
+                            Создать
+                        </button>
+                    </p>
+                    <a class="auth-back" href="/" data-i18n="auth.back">← Вернуться на главную</a>
+                </form>
+            </section>
+        </main>
+    </body>
+</html>

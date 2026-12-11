@@ -1,0 +1,45 @@
+.auth-message h1 {
+    white-space: pre-line;
+}
+.auth-form label[hidden] {
+    display: none;
+}
+.password-control {
+    position: relative;
+    display: block;
+}
+.auth-form .password-control input {
+    width: 100%;
+    padding-right: 50px;
+}
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #60766b;
+    transform: translateY(-50%);
+}
+.password-toggle:hover {
+    background: #edf4ef;
+    color: #246e5d;
+}
+.password-toggle:focus-visible {
+    outline: 2px solid #55927a;
+    outline-offset: 1px;
+}
+.password-toggle svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}

@@ -1,0 +1,296 @@
+.search-window {
+    width: 100%;
+    margin-top: 28px;
+    position: relative;
+    padding: 48px 14px 14px;
+    border-radius: 12px;
+    background: #fff;
+    color: #42504a;
+    box-shadow: 0 8px 30px #101d1722;
+}
+.search-window .deal-tabs {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    display: flex;
+    padding: 3px;
+    border-radius: 6px;
+    background: #f0f3f0;
+}
+.search-window .deal-tabs button {
+    padding: 7px 15px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #89928c;
+    font-size: 11px;
+}
+.search-window .deal-tabs button.selected {
+    background: #fff;
+    color: #246e5d;
+    font-weight: 700;
+    box-shadow: 0 1px 4px #17251d18;
+}
+.search-window .filter-link {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #52615a;
+    font-size: 10px;
+}
+.search-window .search-fields {
+    display: grid;
+    grid-template-columns:
+        minmax(130px, 1.1fr) minmax(125px, 1fr) minmax(125px, 1fr) minmax(110px, 0.9fr)
+        minmax(110px, 0.9fr) minmax(110px, 0.9fr) 110px;
+    align-items: stretch;
+}
+.search-window .search-fields label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 12px;
+    border-right: 1px solid #e7ebe7;
+    color: #929c96;
+    font-size: 10px;
+}
+.search-window .search-fields select,
+.search-window .search-fields input {
+    width: 100%;
+    min-width: 0;
+    height: 23px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #3b4742;
+    font-size: 12px;
+    font-weight: 700;
+}
+.search-window .search-fields select {
+    cursor: pointer;
+}
+.search-window .search-fields input::placeholder {
+    color: #68756f;
+    opacity: 1;
+}
+.search-window .find {
+    align-self: center;
+    height: 42px;
+    margin-left: 12px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 7px;
+    background: #246e5d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.catalog-search {
+    position: relative;
+    padding: 32px;
+    border-radius: 16px;
+    background:
+        linear-gradient(120deg, #173b31ed, #294a3eaa),
+        url('/assets/NovoStroyka.png') center 45% / cover;
+    color: #fff;
+}
+.catalog-title {
+    margin-bottom: 22px;
+}
+.catalog-title > p {
+    color: #d5e5da;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+}
+.catalog-title h1 {
+    margin: 10px 0;
+    color: #fff;
+    font-size: clamp(28px, 3.2vw, 42px);
+}
+.catalog-title > span {
+    color: #d5e5da;
+    font-size: 13px;
+}
+.catalog-page {
+    margin-top: 25px;
+}
+.nav a.active {
+    color: #246e5d;
+    font-weight: 800;
+}
+.catalog-status {
+    margin: 18px 0;
+    color: #7e8982;
+    font-size: 12px;
+}
+.catalog-list {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e3e9e4;
+    border-radius: 12px;
+    background: #fff;
+}
+.catalog-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #e8ece9;
+    color: #283831;
+}
+.catalog-card:last-child {
+    border-bottom: 0;
+}
+.catalog-card > img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.catalog-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    min-width: 0;
+}
+.catalog-card-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+}
+.catalog-card-heading h2 {
+    margin: 0;
+    color: #2678ca;
+    font-size: 17px;
+}
+.catalog-card-heading strong {
+    white-space: nowrap;
+}
+.catalog-card-address {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+.catalog-card-description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #657169;
+    font-size: 13px;
+    line-height: 1.6;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+.catalog-card-details {
+    margin-top: auto;
+    color: #8b968f;
+    font-size: 11px;
+}
+@media (max-width: 1050px) {
+    .search-window .search-fields {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .search-window .find {
+        min-height: 42px;
+        margin: 8px 0 0;
+    }
+    .catalog-search {
+        padding: 24px;
+    }
+}
+@media (max-width: 700px) {
+    .search-window {
+        margin-top: 22px;
+        padding: 48px 10px 10px;
+    }
+    .search-window .search-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+    .search-window .search-fields label:nth-child(even) {
+        border-right: 0;
+    }
+    .catalog-search {
+        padding: 20px 14px;
+    }
+    .catalog-card {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 12px;
+    }
+    .catalog-card > img {
+        height: 220px;
+    }
+    .catalog-card-heading h2 {
+        font-size: 15px;
+    }
+    .catalog-card-heading strong {
+        font-size: 14px;
+    }
+}
+.advanced-filters {
+    margin-top: 12px;
+    border-top: 1px solid #e7ebe7;
+    padding-top: 10px;
+}
+.advanced-filters summary {
+    width: max-content;
+    color: #246e5d;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+.advanced-filters summary::-webkit-details-marker {
+    display: none;
+}
+.advanced-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 10px;
+    margin-top: 12px;
+}
+.advanced-filter-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 5px 9px;
+    border: 1px solid #e7ebe7;
+    border-radius: 6px;
+    color: #929c96;
+    font-size: 10px;
+}
+.advanced-filter-grid select,
+.advanced-filter-grid input {
+    width: 100%;
+    min-width: 0;
+    height: 25px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #3b4742;
+    font-size: 12px;
+    font-weight: 700;
+}
+.advanced-filter-grid select {
+    cursor: pointer;
+}
+.advanced-filter-grid input::placeholder {
+    color: #68756f;
+    opacity: 1;
+}
+@media (max-width: 700px) {
+    .advanced-filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

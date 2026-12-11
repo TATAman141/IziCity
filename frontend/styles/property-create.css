@@ -1,0 +1,151 @@
+.create-page {
+    max-width: 900px;
+    padding-top: 30px;
+    padding-bottom: 72px;
+}
+.create-back {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+.create-heading {
+    margin: 24px 0 30px;
+}
+.create-heading .eyebrow {
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+.create-heading h1 {
+    margin: 10px 0;
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -1.5px;
+    color: var(--deep);
+}
+.create-heading p {
+    margin: 0;
+    color: #77837c;
+    font-size: 14px;
+}
+.create-form {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 40px #18382f0b;
+    padding: 30px 34px;
+}
+.create-section + .create-section {
+    border-top: 1px solid var(--line);
+    margin-top: 28px;
+    padding-top: 26px;
+}
+.create-section h2 {
+    margin: 0 0 21px;
+    color: var(--deep);
+    font-size: 18px;
+}
+.create-fields {
+    display: grid;
+    gap: 18px 20px;
+}
+.two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.create-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #47554e;
+    font-size: 12px;
+    font-weight: 700;
+}
+.create-field-wide {
+    margin-bottom: 19px;
+}
+.create-field input,
+.create-field select,
+.create-field textarea {
+    width: 100%;
+    border: 1px solid #dce4de;
+    border-radius: 9px;
+    background: #fff;
+    color: #263833;
+    padding: 12px 13px;
+    outline: 0;
+    font-size: 13px;
+    font-weight: 500;
+}
+.create-field input,
+.create-field select {
+    height: 47px;
+}
+.create-field textarea {
+    resize: vertical;
+    min-height: 125px;
+    line-height: 1.55;
+}
+.create-field :focus {
+    border-color: #55927a;
+    box-shadow: 0 0 0 3px #55927a20;
+}
+.field-hint {
+    font-size: 10px;
+    color: #89938d;
+    font-weight: 500;
+}
+.create-status {
+    min-height: 18px;
+    margin: 18px 0 0;
+    color: #ae423a;
+    font-size: 12px;
+}
+.create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+}
+.create-actions > a {
+    font-size: 12px;
+    color: #69766f;
+}
+.create-submit {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 12px;
+}
+.create-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+@media (max-width: 680px) {
+    .create-page {
+        width: calc(100% - 32px);
+        padding-top: 20px;
+        padding-bottom: 42px;
+    }
+    .create-form {
+        padding: 22px 18px;
+    }
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+    .create-heading p {
+        font-size: 13px;
+    }
+    .create-actions {
+        gap: 15px;
+    }
+    .create-submit {
+        padding-inline: 14px;
+    }
+    .header-actions {
+        gap: 12px;
+    }
+    .header-actions .post {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+}

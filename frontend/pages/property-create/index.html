@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru" data-i18n-title="page.createTitle">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#183b32" />
+        <title>Новое объявление — iziCity</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../styles/base.css" />
+        <link rel="stylesheet" href="../styles/main.css" />
+        <link rel="stylesheet" href="../styles/nav-categories.css" />
+        <link rel="stylesheet" href="../styles/avatar.css" />
+        <link rel="stylesheet" href="../styles/property-create.css" />
+        <link rel="stylesheet" href="../styles/language-switcher.css" />
+        <link rel="stylesheet" href="../styles/responsive.css" />
+        <link rel="stylesheet" href="../styles/animations.css" />
+        <script type="module" src="../js/property-create.js"></script>
+    </head>
+    <body>
+        <header class="header wrap">
+            <a class="brand" href="/">⌂ <span>IZICITY</span></a>
+            <span class="brand-sep"></span>
+            <button
+                class="menu-btn"
+                type="button"
+                aria-controls="site-menu"
+                aria-expanded="false"
+                aria-label="Open menu"
+                data-i18n-aria-label="nav.openMenu"
+            >
+                <span></span><span></span><span></span>
+            </button>
+            <div class="header-menu" id="site-menu">
+                <nav
+                    class="nav category-nav"
+                    aria-label="Категории недвижимости"
+                    data-i18n-aria-label="home.categories"
+                >
+                    <a href="/properties?type=apartment" data-i18n="home.apartments">Квартиры</a>
+                    <a href="/properties?type=house" data-i18n="home.houses">Дома</a>
+                    <a href="/properties?type=commercial" data-i18n="home.commercial"
+                        >Коммерческая недвижимость</a
+                    >
+                    <a href="/properties?type=land" data-i18n="home.land">Земельные участки</a>
+                    <a href="/properties?type=new_building" data-i18n="home.newBuildings"
+                        >Новостройки</a
+                    >
+                    <a href="/properties?dealType=rent" data-i18n="home.rent">Аренда</a>
+                </nav>
+                <div class="header-actions">
+                    <span data-auth-slot><a class="login-link" href="/login">Войти</a></span>
+                    <span class="language-switcher" data-language-switcher></span>
+                    <a
+                        class="primary post"
+                        data-post-link
+                        data-i18n="nav.post"
+                        href="/properties/new"
+                        >＋ Разместить объявление</a
+                    >
+                </div>
+            </div>
+        </header>
+
+        <main class="create-page wrap">
+            <a class="create-back" href="/properties" data-i18n="create.back">← К объявлениям</a>
+            <div class="create-heading">
+                <span class="eyebrow" data-i18n="create.eyebrow">ОБЪЯВЛЕНИЕ О НЕДВИЖИМОСТИ</span>
+                <h1 data-i18n="create.title">Расскажите о своём объекте</h1>
+                <p data-i18n="create.subtitle">
+                    Заполните информацию, чтобы разместить объявление в каталоге iziCity.
+                </p>
+            </div>
+            <form class="create-form" id="property-form">
+                <section class="create-section">
+                    <h2 data-i18n="create.basic">Основная информация</h2>
+                    <label class="create-field create-field-wide" data-i18n="create.titleLabel"
+                        >Название объявления
+                        <input
+                            name="title"
+                            required
+                            minlength="2"
+                            maxlength="120"
+                            data-i18n-placeholder="create.titlePlaceholder"
+                            placeholder="Например, светлая квартира рядом с парком"
+                        />
+                    </label>
+                    <div class="create-fields two-columns">
+                        <label class="create-field" data-i18n="create.dealType"
+                            >Тип сделки
+                            <select name="dealType" required>
+                                <option value="sale" data-i18n="create.sale">Продажа</option>
+                                <option value="rent" data-i18n="create.rent">Аренда</option>
+                            </select>
+                        </label>
+                        <label class="create-field" data-i18n="create.type">
+                            <select name="type" required>
+                                <option value="apartment" data-i18n="create.apartment">
+                                    Квартира
+                                </option>
+                                <option value="house" data-i18n="create.house">Дом</option>
+                                <option value="commercial" data-i18n="create.commercial">
+                                    Коммерческая недвижимость
+                                </option>
+                                <option value="land" data-i18n="create.land">
+                                    Земельный участок
+                                </option>
+                                <option value="new_building" data-i18n="create.newBuilding">
+                                    Новостройка
+                                </option>
+                            </select>
+                        </label>
+                    </div>
+                    <label class="create-field create-field-wide" data-i18n="create.description"
+                        >Описание
+                        <textarea
+                            name="description"
+                            required
+                            minlength="10"
+                            maxlength="5000"
+                            rows="6"
+                            data-i18n-placeholder="create.descriptionPlaceholder"
+                            placeholder="Опишите состояние, планировку и преимущества объекта"
+                        ></textarea>
+                    </label>
+                </section>
+
+                <section class="create-section">
+                    <h2 data-i18n="create.location">Местоположение и характеристики</h2>
+                    <div class="create-fields two-columns">
+                        <label class="create-field" data-i18n="create.city"
+                            >Город
+                            <input
+                                name="city"
+                                required
+                                maxlength="80"
+                                data-i18n-placeholder="create.cityPlaceholder"
+                                placeholder="Алматы"
+                            />
+                        </label>
+                        <label class="create-field" data-i18n="create.address"
+                            >Адрес или район
+                            <input
+                                name="address"
+                                required
+                                maxlength="160"
+                                data-i18n-placeholder="create.addressPlaceholder"
+                                placeholder="Бостандыкский район, проспект Абая, 10"
+                            />
+                        </label>
+                        <label class="create-field" data-i18n="create.price">
+                            <input
+                                name="price"
+                                type="number"
+                                min="1"
+                                step="1"
+                                required
+                                placeholder="48500000"
+                            />
+                        </label>
+                        <label class="create-field" data-i18n="create.area">
+                            <input
+                                name="area"
+                                type="number"
+                                min="0.1"
+                                step="0.1"
+                                required
+                                placeholder="62"
+                            />
+                        </label>
+                        <label class="create-field" data-i18n="create.rooms"
+                            >Количество комнат
+                            <span class="field-hint" data-i18n="create.optional"
+                                >необязательно</span
+                            >
+                            <input name="rooms" type="number" min="0" step="1" placeholder="2" />
+                        </label>
+                        <label class="create-field" data-i18n="create.photo"
+                            >Ссылка на фото
+                            <span class="field-hint" data-i18n="create.optional"
+                                >необязательно</span
+                            >
+                            <input
+                                name="imageUrl"
+                                type="url"
+                                maxlength="2048"
+                                placeholder="https://example.com/photo.jpg"
+                            />
+                        </label>
+                    </div>
+                </section>
+
+                <section class="create-section">
+                    <h2 data-i18n="create.additional">Дополнительные характеристики</h2>
+                    <div class="create-fields two-columns">
+                        <label class="create-field" data-i18n="search.bathroom"
+                            >Санузел
+                            <select name="bathroom">
+                                <option value="" data-i18n="search.unspecified">Не указано</option>
+                                <option value="shared" data-i18n="search.bathroomShared">
+                                    Совмещённый
+                                </option>
+                                <option value="separate" data-i18n="search.bathroomSeparate">
+                                    Раздельный
+                                </option>
+                            </select>
+                        </label>
+                        <label class="create-field" data-i18n="search.floor"
+                            >Этаж
+                            <input name="floor" type="number" min="0" step="1" placeholder="5" />
+                        </label>
+                        <label class="create-field" data-i18n="search.totalFloors"
+                            >Этажность дома
+                            <input
+                                name="totalFloors"
+                                type="number"
+                                min="1"
+                                step="1"
+                                placeholder="12"
+                            />
+                        </label>
+                        <label class="create-field" data-i18n="search.balcony"
+                            >Балкон или лоджия
+                            <select name="balcony">
+                                <option value="" data-i18n="search.unspecified">Не указано</option>
+                                <option value="none" data-i18n="search.balconyNone">Нет</option>
+                                <option value="balcony" data-i18n="search.balconyOnly">
+                                    Балкон
+                                </option>
+                                <option value="loggia" data-i18n="search.loggia">Лоджия</option>
+                            </select>
+                        </label>
+                        <label class="create-field" data-i18n="search.renovation"
+                            >Ремонт
+                            <select name="renovation">
+                                <option value="" data-i18n="search.unspecified">Не указано</option>
+                                <option value="none" data-i18n="search.renovationNone">
+                                    Без ремонта
+                                </option>
+                                <option value="cosmetic" data-i18n="search.renovationCosmetic">
+                                    Косметический
+                                </option>
+                                <option value="euro" data-i18n="search.renovationEuro">
+                                    Евроремонт
+                                </option>
+                                <option value="designer" data-i18n="search.renovationDesigner">
+                                    Дизайнерский
+                                </option>
+                            </select>
+                        </label>
+                        <label class="create-field" data-i18n="search.builtYear"
+                            >Год постройки
+                            <input
+                                name="builtYear"
+                                type="number"
+                                min="1800"
+                                step="1"
+                                placeholder="2020"
+                            />
+                        </label>
+                        <label class="create-field" data-i18n="search.parking"
+                            >Парковка
+                            <select name="hasParking">
+                                <option value="" data-i18n="search.unspecified">Не указано</option>
+                                <option value="true" data-i18n="search.yes">Есть</option>
+                                <option value="false" data-i18n="search.no">Нет</option>
+                            </select>
+                        </label>
+                        <label class="create-field" data-i18n="search.elevator"
+                            >Лифт
+                            <select name="hasElevator">
+                                <option value="" data-i18n="search.unspecified">Не указано</option>
+                                <option value="true" data-i18n="search.yes">Есть</option>
+                                <option value="false" data-i18n="search.no">Нет</option>
+                            </select>
+                        </label>
+                        <label class="create-field" data-i18n="search.furnished"
+                            >Мебель
+                            <select name="isFurnished">
+                                <option value="" data-i18n="search.unspecified">Не указано</option>
+                                <option value="true" data-i18n="search.yes">Есть</option>
+                                <option value="false" data-i18n="search.no">Нет</option>
+                            </select>
+                        </label>
+                        <label class="create-field" data-i18n="search.pets"
+                            >Можно с животными
+                            <select name="petsAllowed">
+                                <option value="" data-i18n="search.unspecified">Не указано</option>
+                                <option value="true" data-i18n="search.yes">Да</option>
+                                <option value="false" data-i18n="search.no">Нет</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+
+                <p class="create-status" id="create-status" role="status" aria-live="polite"></p>
+                <div class="create-actions">
+                    <a href="/properties" data-i18n="create.cancel">Отмена</a>
+                    <button class="primary create-submit" type="submit" data-i18n="create.publish">
+                        Опубликовать объявление
+                    </button>
+                </div>
+            </form>
+        </main>
+        <script type="module" src="../js/nav-menu.js"></script>
+    </body>
+</html>

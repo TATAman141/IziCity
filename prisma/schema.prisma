@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  user
+  business
+  admin
+}
+
+enum PropertyType {
+  apartment
+  house
+  commercial
+  land
+  new_building
+}
+
+enum DealType {
+  sale
+  rent
+}
+
+enum BathroomType {
+  shared
+  separate
+}
+
+enum BalconyType {
+  none
+  balcony
+  loggia
+}
+
+enum RenovationType {
+  none
+  cosmetic
+  euro
+  designer
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  email        String     @unique
+  name         String
+  role         UserRole   @default(user)
+  avatarUrl    String?    @db.Text
+  passwordHash String
+  properties   Property[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Property {
+  id          Int             @id @default(autoincrement())
+  title       String
+  description String
+  type        PropertyType
+  dealType    DealType
+  city        String
+  address     String
+  price       Int
+  area        Float
+  rooms       Int?
+  imageUrl    String?
+  bathroom    BathroomType?
+  floor       Int?
+  totalFloors Int?
+  balcony     BalconyType?
+  renovation  RenovationType?
+  builtYear   Int?
+  hasParking  Boolean?
+  hasElevator Boolean?
+  isFurnished Boolean?
+  petsAllowed Boolean?
+  ownerId     Int
+  owner       User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([city, type, dealType])
+  @@index([ownerId])
+}

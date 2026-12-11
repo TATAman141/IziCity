@@ -1,0 +1,404 @@
+:root {
+    --motion-fast: 160ms;
+    --motion-base: 260ms;
+    --motion-slow: 460ms;
+    --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --motion-ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Common interactive states keep controls feeling responsive without distracting motion. */
+:where(a, button, input, select, textarea) {
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-ease);
+}
+
+:where(
+    button,
+    .primary,
+    .outline-action,
+    .account-save,
+    .account-logout,
+    .admin-search-button,
+    .admin-open-link,
+    .admin-delete-button,
+    .location-confirm,
+    .location-cancel,
+    .note-save,
+    .owner-message
+):not(:disabled) {
+    transition-property: background-color, border-color, box-shadow, color, opacity, transform;
+}
+
+:where(input, select, textarea) {
+    transition-property: border-color, box-shadow, background-color;
+}
+
+.header {
+    position: relative;
+    z-index: 30;
+}
+
+.footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+}
+
+.develop-card,
+.property-card,
+.property-card-button,
+.catalog-card,
+.admin-listing,
+.role-user-row,
+.account-card,
+.account-my-listings,
+.account-bulk,
+.account-admin,
+.create-form,
+.detail-owner {
+    transition:
+        transform var(--motion-base) var(--motion-ease),
+        box-shadow var(--motion-base) var(--motion-ease),
+        border-color var(--motion-fast) ease,
+        background-color var(--motion-fast) ease;
+}
+
+.develop-card:hover,
+.property-card:hover,
+.property-card-button:hover,
+.catalog-card:hover {
+    transform: translateY(-3px);
+}
+
+.property-card-button > img,
+.catalog-card > img,
+.property-photo > img,
+.gallery-main-image {
+    transition: transform var(--motion-slow) var(--motion-ease);
+}
+
+.property-card-button:hover > img,
+.catalog-card:hover > img,
+.property-card:hover .property-photo > img {
+    transform: scale(1.035);
+}
+
+.gallery-thumb {
+    transition:
+        border-color var(--motion-fast) ease,
+        box-shadow var(--motion-fast) ease,
+        transform var(--motion-fast) var(--motion-ease);
+}
+
+.gallery-thumb:hover {
+    transform: translateY(-2px);
+}
+
+.deal-tabs button,
+.catalog-page-button,
+.language-trigger,
+.language-menu button,
+.location-option,
+.nav a,
+.footer a {
+    transition:
+        background-color var(--motion-fast) ease,
+        color var(--motion-fast) ease,
+        box-shadow var(--motion-fast) ease,
+        transform var(--motion-fast) var(--motion-ease);
+}
+
+.deal-tabs button:not(.selected):hover,
+.language-menu button:hover,
+.location-option:hover {
+    transform: translateY(-1px);
+}
+
+.catalog-page-button:hover {
+    transform: translateY(-1px);
+}
+
+.language-switcher .language-menu {
+    transform-origin: top right;
+}
+
+.advanced-filters summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--motion-fast) ease;
+}
+
+.advanced-filters summary::after {
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    content: '';
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.advanced-filters[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+dialog[open] {
+    animation: dialog-enter var(--motion-base) var(--motion-ease-emphasis) both;
+}
+
+dialog[open]::backdrop {
+    animation: backdrop-enter var(--motion-base) ease both;
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .header-menu {
+        display: flex;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+        transition:
+            opacity var(--motion-base) var(--motion-ease),
+            transform var(--motion-base) var(--motion-ease),
+            visibility 0s linear var(--motion-base);
+    }
+
+    .header.menu-open .header-menu {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        transition-delay: 0s;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body {
+        animation: page-enter var(--motion-base) var(--motion-ease) both;
+    }
+
+    .header {
+        animation: slide-down var(--motion-slow) var(--motion-ease-emphasis) both;
+    }
+
+    .hero {
+        animation: reveal-up var(--motion-slow) var(--motion-ease-emphasis) 70ms both;
+    }
+
+    .hero-bg {
+        animation: hero-settle 900ms var(--motion-ease-emphasis) 80ms both;
+    }
+
+    .hero-content .eyebrow,
+    .hero-content h1,
+    .hero-content > p,
+    .hero-content #search-window {
+        animation: reveal-up var(--motion-slow) var(--motion-ease-emphasis) both;
+    }
+
+    .hero-content .eyebrow {
+        animation-delay: 150ms;
+    }
+
+    .hero-content h1 {
+        animation-delay: 210ms;
+    }
+
+    .hero-content > p {
+        animation-delay: 270ms;
+    }
+
+    .hero-content #search-window {
+        animation-delay: 340ms;
+    }
+
+    .advanced-filters[open] .advanced-filter-grid {
+        animation: filter-grid-enter var(--motion-base) var(--motion-ease-emphasis) both;
+    }
+
+    .advanced-filters[open] .advanced-filter-grid > label {
+        animation: reveal-up var(--motion-base) var(--motion-ease-emphasis) both;
+    }
+
+    .advanced-filters[open] .advanced-filter-grid > label:nth-child(2) {
+        animation-delay: 30ms;
+    }
+
+    .advanced-filters[open] .advanced-filter-grid > label:nth-child(3) {
+        animation-delay: 60ms;
+    }
+
+    .advanced-filters[open] .advanced-filter-grid > label:nth-child(4) {
+        animation-delay: 90ms;
+    }
+
+    .advanced-filters[open] .advanced-filter-grid > label:nth-child(n + 5) {
+        animation-delay: 120ms;
+    }
+
+    .section-head,
+    .catalog-results,
+    .create-heading,
+    .create-form,
+    .account-card,
+    .account-my-listings,
+    .account-bulk:not([hidden]),
+    .account-admin:not([hidden]),
+    .property-detail,
+    .auth-visual,
+    .auth-form {
+        animation: reveal-up var(--motion-slow) var(--motion-ease-emphasis) both;
+    }
+
+    .create-form,
+    .account-my-listings,
+    .auth-form {
+        animation-delay: 90ms;
+    }
+
+    .account-bulk:not([hidden]),
+    .account-admin:not([hidden]) {
+        animation-delay: 140ms;
+    }
+
+    .develop-card,
+    .property-card,
+    .property-card-button,
+    .catalog-card,
+    .admin-listing,
+    .role-user-row {
+        animation: reveal-up var(--motion-slow) var(--motion-ease-emphasis) both;
+    }
+
+    .develop-card:nth-child(2),
+    .property-card:nth-child(2),
+    .property-card-button:nth-child(2),
+    .catalog-card:nth-child(2),
+    .admin-listing:nth-child(2),
+    .role-user-row:nth-child(2) {
+        animation-delay: 45ms;
+    }
+
+    .develop-card:nth-child(3),
+    .property-card:nth-child(3),
+    .property-card-button:nth-child(3),
+    .catalog-card:nth-child(3),
+    .admin-listing:nth-child(3),
+    .role-user-row:nth-child(3) {
+        animation-delay: 90ms;
+    }
+
+    .develop-card:nth-child(4),
+    .property-card:nth-child(4),
+    .property-card-button:nth-child(4),
+    .catalog-card:nth-child(4),
+    .admin-listing:nth-child(4),
+    .role-user-row:nth-child(4) {
+        animation-delay: 135ms;
+    }
+
+    .develop-card:nth-child(5),
+    .property-card:nth-child(5),
+    .property-card-button:nth-child(5),
+    .catalog-card:nth-child(5),
+    .admin-listing:nth-child(5),
+    .role-user-row:nth-child(5) {
+        animation-delay: 180ms;
+    }
+
+    .develop-card:nth-child(n + 6),
+    .property-card:nth-child(n + 6),
+    .property-card-button:nth-child(n + 6),
+    .catalog-card:nth-child(n + 6),
+    .admin-listing:nth-child(n + 6),
+    .role-user-row:nth-child(n + 6) {
+        animation-delay: 220ms;
+    }
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-settle {
+    from {
+        opacity: 0.72;
+        transform: scale(1.035);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes filter-grid-enter {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdrop-enter {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

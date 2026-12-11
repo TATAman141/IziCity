@@ -1,0 +1,8 @@
+.auth-bars {
+    display: none;
+}
+.auth-visual {
+    background:
+        linear-gradient(0deg, rgba(19, 52, 42, 0.92), rgba(19, 52, 42, 0.25)),
+        url('../assets/NovoStroyka.png') center/cover no-repeat;
+}

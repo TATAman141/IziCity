@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru" data-i18n-title="page.homeTitle">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#183b32" />
+        <meta
+            name="description"
+            content="iziCity — недвижимость для жизни и бизнеса в Казахстане."
+            data-i18n-content="page.homeDescription"
+        />
+        <title>iziCity — недвижимость для жизни</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles/base.css" />
+        <link rel="stylesheet" href="styles/main.css" />
+        <link rel="stylesheet" href="styles/nav-categories.css" />
+        <link rel="stylesheet" href="styles/avatar.css" />
+        <link rel="stylesheet" href="styles/properties.css" />
+        <link rel="stylesheet" href="styles/search-window.css" />
+        <link rel="stylesheet" href="styles/search-fields.css" />
+        <link rel="stylesheet" href="styles/location-picker.css" />
+        <link rel="stylesheet" href="styles/language-switcher.css" />
+        <link rel="stylesheet" href="styles/responsive.css" />
+        <link rel="stylesheet" href="styles/animations.css" />
+    </head>
+    <body>
+        <header class="header wrap">
+            <a class="brand" href="/">⌂ <span>IZICITY</span></a>
+            <span class="brand-sep"></span>
+            <button
+                class="menu-btn"
+                type="button"
+                aria-controls="site-menu"
+                aria-expanded="false"
+                aria-label="Open menu"
+                data-i18n-aria-label="nav.openMenu"
+            >
+                <span></span><span></span><span></span>
+            </button>
+            <div class="header-menu" id="site-menu">
+                <nav
+                    class="nav category-nav"
+                    aria-label="Категории недвижимости"
+                    data-i18n-aria-label="home.categories"
+                >
+                    <a href="/properties?type=apartment" data-i18n="home.apartments">Квартиры</a>
+                    <a href="/properties?type=house" data-i18n="home.houses">Дома</a>
+                    <a href="/properties?type=commercial" data-i18n="home.commercial"
+                        >Коммерческая недвижимость</a
+                    >
+                    <a href="/properties?type=land" data-i18n="home.land">Земельные участки</a>
+                    <a href="/properties?type=new_building" data-i18n="home.newBuildings"
+                        >Новостройки</a
+                    >
+                    <a href="/properties?dealType=rent" data-i18n="home.rent">Аренда</a>
+                </nav>
+                <div class="header-actions">
+                    <span class="language-switcher" data-language-switcher></span>
+                    <span id="account-slot" data-auth-slot
+                        ><a class="login-link" href="/login">Войти</a></span
+                    >
+                    <a
+                        class="primary post"
+                        data-post-link
+                        data-i18n="nav.post"
+                        href="/login?next=%2Fproperties%2Fnew"
+                        >＋ Разместить объявление</a
+                    >
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero wrap">
+                <div class="hero-bg"></div>
+                <div class="hero-content">
+                    <span class="eyebrow" data-i18n="home.eyebrow"
+                        >⌖ НЕДВИЖИМОСТЬ В КАЗАХСТАНЕ</span
+                    >
+                    <h1 data-i18n-html="home.title">
+                        Найдите недвижимость<br />для жизни и бизнеса
+                    </h1>
+                    <p data-i18n="home.subtitle">
+                        Квартиры, дома и пространства для ваших планов. Всё начинается с правильного
+                        места.
+                    </p>
+
+                    <div id="search-window"></div>
+                </div>
+            </section>
+
+            <section class="wrap developments">
+                <div class="section-head">
+                    <div>
+                        <h2 data-i18n="home.sectionTitle">Новый дом. Новые возможности.</h2>
+                        <p data-i18n="home.sectionText">
+                            Объявления о продаже и аренде недвижимости
+                        </p>
+                    </div>
+                    <a href="/properties" data-i18n="home.all">Все объявления ↗</a>
+                </div>
+                <div class="develop-grid" id="property-cards">
+                    <p class="property-loading" data-i18n="home.loading">Загружаем объявления…</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="wrap">
+                <div class="footer-grid">
+                    <div>
+                        <a class="brand footer-brand" href="/">IZICITY</a>
+                        <p data-i18n-html="footer.tagline">
+                            Ваше место в большом городе.<br />Недвижимость для жизни и бизнеса<br />в
+                            Казахстане.
+                        </p>
+                    </div>
+                    <div>
+                        <b data-i18n="footer.realEstate">Недвижимость</b>
+                        <a href="/properties" data-i18n="footer.buy">Купить недвижимость</a>
+                        <a href="/properties?dealType=rent" data-i18n="footer.rent"
+                            >Снять недвижимость</a
+                        >
+                        <a href="/properties?type=new_building" data-i18n="footer.newBuildings"
+                            >Новостройки Алматы</a
+                        >
+                        <a href="/properties?type=commercial" data-i18n="footer.commercial"
+                            >Коммерческие помещения</a
+                        >
+                    </div>
+                    <div>
+                        <b data-i18n="footer.contact">Связаться с нами</b>
+                        <a href="mailto:hello@izicity.kz" data-i18n="footer.support"
+                            >Написать в поддержку</a
+                        >
+                        <a href="mailto:hello@izicity.kz" data-i18n="footer.cooperation"
+                            >Сотрудничество и реклама</a
+                        >
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <small>© 2026 IZICITY</small>
+                    <span>
+                        <a href="/privacy" data-i18n="footer.privacy"
+                            >Политика конфиденциальности</a
+                        >
+                        <a href="/terms" data-i18n="footer.terms">Пользовательское соглашение</a>
+                    </span>
+                </div>
+            </div>
+        </footer>
+        <script type="module" src="js/home.js"></script>
+        <script type="module" src="js/nav-menu.js"></script>
+    </body>
+</html>

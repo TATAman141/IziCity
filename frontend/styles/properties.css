@@ -1,0 +1,162 @@
+.develop-grid#property-cards {
+    grid-template-columns: 1fr;
+    gap: 0;
+    border: 1px solid #e3e8e4;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+}
+.property-card-button {
+    width: 100%;
+    min-height: 250px;
+    padding: 22px 20px;
+    text-align: left;
+    color: #263833;
+    background: #fff;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: minmax(230px, 30%) 1fr;
+    gap: 22px;
+    border: 0;
+    border-bottom: 1px solid #e8ece9;
+    border-radius: 0;
+    transition: background 0.18s;
+}
+.property-card-button:last-child {
+    border-bottom: 0;
+}
+.property-card-button:hover {
+    background: #f7f9f7;
+}
+.property-card-button:focus-visible {
+    outline: 3px solid #78a992;
+    outline-offset: -3px;
+}
+.property-card-button > img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.develop-copy {
+    min-width: 0;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+.property-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+.property-line b {
+    font-size: 17px;
+    line-height: 1.45;
+    color: #2678ca;
+}
+.property-line strong {
+    font-size: 16px;
+    color: #263833;
+    white-space: nowrap;
+}
+.property-address {
+    font-size: 13px;
+    font-weight: 600;
+}
+.property-description {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #59645e;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.property-meta {
+    margin-top: auto;
+    color: #929b95;
+    font-size: 11px;
+}
+.property-loading {
+    grid-column: 1/-1;
+    color: #89938d;
+    font-size: 13px;
+    padding: 22px;
+}
+.property-dialog {
+    position: relative;
+    width: min(560px, calc(100% - 32px));
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    color: #263833;
+}
+.property-dialog::backdrop {
+    background: #10231dcc;
+}
+.dialog-close {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 23px;
+    z-index: 1;
+}
+.dialog-image {
+    display: block;
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+}
+.dialog-content {
+    padding: 22px;
+}
+.dialog-content small,
+.dialog-content span {
+    color: #89938d;
+    font-size: 12px;
+}
+.dialog-content h2 {
+    margin: 8px 0;
+    font-size: 23px;
+}
+.dialog-content strong {
+    color: var(--green);
+    font-size: 18px;
+}
+.dialog-content p {
+    line-height: 1.6;
+}
+.dialog-content span {
+    display: block;
+    margin-top: 12px;
+}
+@media (max-width: 700px) {
+    .property-card-button {
+        grid-template-columns: 1fr;
+        padding: 14px;
+        gap: 12px;
+        min-height: 0;
+    }
+    .property-card-button > img {
+        height: 210px;
+    }
+    .property-line b {
+        font-size: 14px;
+    }
+    .property-line strong {
+        font-size: 14px;
+    }
+    .property-address,
+    .property-description {
+        font-size: 12px;
+    }
+}

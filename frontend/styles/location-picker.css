@@ -1,0 +1,204 @@
+.search-window .search-fields {
+    grid-template-columns:
+        minmax(130px, 1.1fr) minmax(125px, 1fr) minmax(125px, 1fr) minmax(110px, 0.9fr)
+        minmax(110px, 0.9fr) minmax(110px, 0.9fr) 110px;
+}
+.search-window .location-picker {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 12px;
+    border-right: 1px solid #e7ebe7;
+    color: #929c96;
+    font-size: 10px;
+}
+.search-window .location-trigger {
+    height: 23px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #3b4742;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.location-trigger > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.location-search-icon {
+    flex: none;
+    color: #67746d;
+    font-size: 20px;
+    line-height: 1;
+}
+.location-dialog {
+    width: min(464px, calc(100vw - 24px));
+    max-width: none;
+    max-height: min(490px, calc(100vh - 24px));
+    margin: auto;
+    padding: 0;
+    border: 1px solid #d7ded9;
+    border-radius: 5px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 15px 50px #101d1733;
+    overflow: visible;
+}
+.location-dialog::backdrop {
+    background: #15231d55;
+}
+.location-dialog-content {
+    padding: 8px;
+}
+.location-query-label {
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border: 1px solid #cfd5d1;
+    border-radius: 4px;
+    color: #58645e;
+}
+.location-query-label input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 400;
+}
+.location-query-label input::placeholder {
+    color: #929292;
+    opacity: 1;
+}
+.location-query-label > span:last-child {
+    font-size: 20px;
+}
+.location-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+.location-list {
+    height: 310px;
+    overflow-y: auto;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    background: #fff;
+    scrollbar-color: #aaa #f2f2f2;
+    scrollbar-width: thin;
+}
+.location-option {
+    display: block;
+    width: 100%;
+    min-height: 29px;
+    padding: 5px 9px;
+    border: 0;
+    background: #fff;
+    color: #222;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.location-option:hover {
+    background: #f2f5f8;
+}
+.location-option.is-selected {
+    background: #e0e0e0;
+}
+.location-option:focus-visible {
+    outline: 2px solid #2583dc;
+    outline-offset: -2px;
+}
+.location-empty {
+    padding: 8px 10px;
+    color: #777;
+    font-size: 13px;
+}
+.location-dialog-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+.location-confirm {
+    width: 50%;
+    min-height: 41px;
+    border: 0;
+    border-radius: 3px;
+    background: #2583d8;
+    color: #fff;
+    font-size: 14px;
+}
+.location-confirm:hover {
+    background: #1673c8;
+}
+.location-cancel {
+    min-height: 41px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: #69746e;
+    font-size: 13px;
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+@media (max-width: 1050px) {
+    .search-window .search-fields {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .search-window .location-picker {
+        grid-column: span 2;
+    }
+}
+@media (max-width: 700px) {
+    .search-window .search-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+    .search-window .location-picker {
+        grid-column: span 2;
+    }
+    .search-window .location-list {
+        height: min(42vh, 300px);
+    }
+    .location-dialog-content {
+        padding: 7px;
+    }
+    .location-columns {
+        gap: 7px;
+    }
+    .location-option {
+        padding-inline: 7px;
+        font-size: 12px;
+    }
+    .location-dialog-actions {
+        gap: 6px;
+    }
+}

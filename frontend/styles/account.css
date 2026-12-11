@@ -1,0 +1,734 @@
+.account-page {
+    min-height: calc(100vh - 78px - 260px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 52px 24px 68px;
+    background: #f7f8f7;
+}
+
+.account-card {
+    width: min(100%, 720px);
+    padding: 32px;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px #18291e0b;
+}
+
+.account-eyebrow {
+    margin: 0 0 9px;
+    color: #718078;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+}
+
+.account-heading h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: -0.7px;
+}
+
+.account-heading > p:last-child {
+    margin: 9px 0 0;
+    color: #7d8781;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.account-profile {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 28px;
+    padding: 22px 0;
+    border-top: 1px solid #edf0ed;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.account-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.account-user-info strong {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.account-user-info span {
+    color: #87918a;
+    font-size: 12px;
+}
+
+.avatar-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.avatar-file-label {
+    position: relative;
+    display: inline-flex;
+    min-height: 39px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 15px;
+    border: 1px solid #dce2de;
+    border-radius: 7px;
+    background: #fff;
+    color: #2678ca;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.avatar-file-label input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.avatar-remove {
+    min-height: 39px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #717b75;
+    font-size: 12px;
+}
+
+.avatar-remove:hover {
+    background: #f4f6f4;
+}
+
+.avatar-help {
+    flex-basis: 100%;
+    color: #929b95;
+    font-size: 11px;
+}
+
+.account-status {
+    min-height: 18px;
+    margin: 15px 0 10px;
+    color: #60796a;
+    font-size: 12px;
+}
+
+.account-save {
+    min-height: 42px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 7px;
+    background: #246e5d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.account-save:disabled {
+    background: #b9c6be;
+    cursor: not-allowed;
+}
+
+.account-logout {
+    min-height: 42px;
+    margin-left: 10px;
+    padding: 0 19px;
+    border: 1px solid #d8e0da;
+    border-radius: 7px;
+    background: #fff;
+    color: #a34b43;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.account-logout:hover {
+    border-color: #d8aaa5;
+    background: #fff7f6;
+}
+
+.account-admin {
+    width: min(100%, 1000px);
+    padding: 30px;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px #18291e0b;
+}
+
+.account-admin[hidden] {
+    display: none;
+}
+
+.admin-heading h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.admin-heading > p:last-child {
+    margin: 8px 0 0;
+    color: #7d8781;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.admin-search-form {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) minmax(150px, 1fr) minmax(170px, 1fr) auto;
+    align-items: end;
+    gap: 12px;
+    margin: 22px 0 8px;
+}
+
+.admin-search-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #68756f;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.admin-search-form input,
+.admin-search-form select {
+    width: 100%;
+    height: 42px;
+    padding: 0 11px;
+    border: 1px solid #dce4de;
+    border-radius: 7px;
+    background: #fff;
+    color: #263833;
+    font: inherit;
+    font-size: 12px;
+}
+
+.admin-search-button,
+.admin-open-link,
+.admin-delete-button {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 7px;
+    background: #246e5d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-results-status {
+    min-height: 18px;
+    margin: 13px 0;
+    color: #718078;
+    font-size: 12px;
+}
+
+.admin-listings {
+    display: grid;
+    gap: 9px;
+}
+
+.admin-listing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid #e5eae6;
+    border-radius: 9px;
+}
+
+.admin-listing-details {
+    min-width: 0;
+}
+
+.admin-listing h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.admin-listing h3 a {
+    color: #2678ca;
+    text-decoration: none;
+}
+
+.admin-listing h3 a:hover {
+    text-decoration: underline;
+}
+
+.admin-listing-details p {
+    overflow: hidden;
+    margin: 6px 0 0;
+    color: #7d8781;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-listing-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+
+.admin-open-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.admin-delete-button {
+    border: 1px solid #e5c7c4;
+    background: #fff;
+    color: #a34b43;
+}
+
+.admin-delete-button:hover {
+    background: #fff7f6;
+}
+
+.admin-delete-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.admin-pagination {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.admin-pagination button {
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid #dce4de;
+    border-radius: 7px;
+    background: #fff;
+    color: #246e5d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .account-page {
+        min-height: calc(100vh - 65px - 420px);
+        padding: 28px 16px 42px;
+    }
+
+    .account-card {
+        padding: 22px 18px;
+    }
+
+    .account-heading h1 {
+        font-size: 26px;
+    }
+
+    .account-profile {
+        gap: 15px;
+    }
+
+    .user-avatar.profile-avatar {
+        width: 88px;
+        height: 88px;
+        font-size: 31px;
+    }
+}
+
+@media (max-width: 700px) {
+    .account-admin {
+        padding: 22px 18px;
+    }
+
+    .admin-heading h2 {
+        font-size: 21px;
+    }
+
+    .admin-search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-search-form label:first-child {
+        grid-column: 1/-1;
+    }
+
+    .admin-search-button {
+        grid-column: 1/-1;
+    }
+
+    .admin-listing {
+        align-items: flex-start;
+        flex-direction: column;
+        min-height: 155px;
+    }
+
+    .admin-listing-actions {
+        width: 100%;
+    }
+
+    .admin-listing-actions > * {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .admin-listing::after {
+        background: linear-gradient(90deg, #11271ff2, #18372bbd);
+    }
+}
+
+.account-my-listings {
+    width: min(100%, 1000px);
+    padding: 30px;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px #18291e0b;
+}
+
+.my-listings-heading h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.my-listings-heading > p:last-child {
+    margin: 8px 0 0;
+    color: #7d8781;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.my-listings-status {
+    min-height: 18px;
+    margin: 13px 0;
+    color: #718078;
+    font-size: 12px;
+}
+
+.my-listings {
+    display: grid;
+    gap: 9px;
+}
+
+.account-bulk {
+    width: min(100%, 1000px);
+    padding: 30px;
+    border: 1px solid #e3e8e4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px #18291e0b;
+}
+
+.account-bulk[hidden] {
+    display: none;
+}
+
+.bulk-file-label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    color: #68756f;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.bulk-file-label input {
+    width: 100%;
+    padding: 11px;
+    border: 1px dashed #cbd7ce;
+    border-radius: 7px;
+    background: #f9fbf9;
+    color: #52615a;
+    font: inherit;
+}
+
+.bulk-status {
+    min-height: 18px;
+    margin: 14px 0 8px;
+    color: #60796a;
+    font-size: 12px;
+}
+
+.bulk-errors {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding-left: 22px;
+    color: #a34b43;
+    font-size: 12px;
+}
+
+.bulk-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.bulk-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.admin-role-management {
+    margin: 24px 0 30px;
+    padding: 20px;
+    border: 1px solid #e5eae6;
+    border-radius: 10px;
+    background: #fafbfa;
+}
+
+.admin-role-management h3 {
+    margin: 0;
+    color: #2b3934;
+    font-size: 17px;
+}
+
+.admin-role-management > p:not(.admin-results-status) {
+    margin: 6px 0 0;
+    color: #7d8781;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.role-search-form {
+    grid-template-columns: minmax(220px, 1fr) auto;
+    margin: 15px 0 8px;
+}
+
+.role-search-form .admin-search-button {
+    grid-column: auto;
+}
+
+.role-results-status {
+    margin: 9px 0;
+}
+
+.role-user-list {
+    display: grid;
+    gap: 8px;
+}
+
+.role-user-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border: 1px solid #e5eae6;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.role-user-details {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.role-user-details strong {
+    overflow: hidden;
+    color: #35413d;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.role-user-details span {
+    overflow: hidden;
+    color: #7d8781;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.role-user-controls {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+
+.role-user-controls select {
+    min-width: 145px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #dce4de;
+    border-radius: 7px;
+    background: #fff;
+    color: #263833;
+    font: inherit;
+    font-size: 12px;
+}
+
+.role-user-controls button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .admin-role-management {
+        padding: 16px 12px;
+    }
+
+    .role-search-form {
+        grid-template-columns: 1fr;
+    }
+
+    .role-search-form .admin-search-button {
+        grid-column: 1/-1;
+    }
+
+    .role-user-row {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .role-user-controls > * {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .role-user-controls select {
+        min-width: 0;
+    }
+}
+
+.admin-listings,
+.my-listings {
+    gap: 12px;
+}
+
+.admin-listing {
+    position: relative;
+    min-height: 132px;
+    overflow: hidden;
+    padding: 18px 20px;
+    border: 0;
+    border-radius: 10px;
+    background: #173b31;
+    color: #fff;
+}
+
+.admin-listing::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, #11271ff0 0%, #18372bdc 52%, #18372b66 100%);
+    content: '';
+}
+
+.admin-listing-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-listing-details,
+.admin-listing-actions {
+    position: relative;
+    z-index: 2;
+}
+
+.admin-listing-details {
+    flex: 1;
+}
+
+.admin-listing h3 a {
+    color: #fff;
+}
+
+.admin-listing h3 {
+    font-size: 15px;
+}
+
+.admin-listing-details p {
+    color: #e0e9e3;
+}
+
+.admin-listing-actions {
+    align-items: center;
+}
+
+.admin-open-link {
+    border: 1px solid #ffffff99;
+    background: #ffffffeb;
+    color: #205745;
+}
+
+.admin-open-link:hover {
+    background: #fff;
+}
+
+.admin-delete-button {
+    background: #ffffffeb;
+}
+
+.admin-listing-price {
+    display: block;
+    margin-top: 5px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.admin-listing-details .admin-listing-description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 6px 0 0;
+    color: #f0f4f1;
+    font-size: 12px;
+    line-height: 1.5;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+}
+
+@media (max-width: 700px) {
+    .account-my-listings {
+        padding: 22px 18px;
+    }
+
+    .my-listings-heading h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 700px) {
+    .account-bulk {
+        padding: 22px 18px;
+    }
+
+    .bulk-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .bulk-actions > * {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-listing-details {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-listing-description {
+        max-width: 100%;
+    }
+}

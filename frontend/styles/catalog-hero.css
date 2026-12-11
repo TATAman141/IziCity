@@ -1,0 +1,20 @@
+.catalog-hero {
+    min-height: 470px;
+}
+.catalog-results {
+    width: min(1240px, calc(100% - 48px));
+    margin: 30px auto;
+}
+.catalog-search {
+    background: transparent;
+    padding: 0;
+}
+.catalog-title {
+    display: none;
+}
+@media (max-width: 700px) {
+    .catalog-results {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+    }
+}

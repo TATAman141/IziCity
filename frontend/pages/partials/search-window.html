@@ -1,0 +1,231 @@
+<form class="search-panel search-window" data-search-form>
+    <div class="deal-tabs" aria-label="Тип сделки">
+        <button class="selected" type="button" data-deal="sale" data-i18n="search.buy">
+            Купить
+        </button>
+        <button type="button" data-deal="rent" data-i18n="search.rent">Снять</button>
+    </div>
+    <div class="search-fields">
+        <label data-i18n="search.type"
+            >Тип недвижимости
+            <select name="type">
+                <option value="" data-i18n="search.allTypes">Любой тип</option>
+                <option value="apartment" data-i18n="search.apartment">Квартира</option>
+                <option value="house" data-i18n="search.house">Дом</option>
+                <option value="commercial" data-i18n="search.commercial">Коммерческая</option>
+                <option value="land" data-i18n="search.land">Участок</option>
+                <option value="new_building" data-i18n="search.newBuilding">Новостройка</option>
+            </select>
+        </label>
+        <div class="location-picker">
+            <span class="location-field-label" data-i18n="search.location">Город и район</span>
+            <button
+                class="location-trigger"
+                type="button"
+                data-location-open
+                aria-haspopup="dialog"
+            >
+                <span data-location-summary data-i18n="search.allKazakhstan"
+                    >Весь Казахстан · Все районы</span
+                >
+                <span class="location-search-icon" aria-hidden="true">⌕</span>
+            </button>
+            <input type="hidden" name="city" value="" />
+            <input type="hidden" name="district" value="" />
+        </div>
+        <label data-i18n="search.rooms"
+            >Комнаты
+            <select name="rooms">
+                <option value="" data-i18n="search.anyRooms">Любое количество</option>
+                <option value="1" data-i18n="search.roomOne">1 комната</option>
+                <option value="2" data-i18n="search.roomTwo">2 комнаты</option>
+                <option value="3" data-i18n="search.roomThree">3 комнаты</option>
+                <option value="4" data-i18n="search.roomFour">4 комнаты</option>
+            </select>
+        </label>
+        <label data-i18n="search.priceFrom"
+            >Цена от, ₸<input
+                name="priceFrom"
+                inputmode="numeric"
+                data-i18n-placeholder="search.any"
+                placeholder="Любая"
+        /></label>
+        <label data-i18n="search.priceTo"
+            >Цена до, ₸<input
+                name="priceTo"
+                inputmode="numeric"
+                data-i18n-placeholder="search.any"
+                placeholder="Любая"
+        /></label>
+        <button class="primary find" type="submit" data-i18n="search.find">⌕ Найти</button>
+    </div>
+    <details class="advanced-filters">
+        <summary data-i18n="search.more">Дополнительные фильтры</summary>
+        <div class="advanced-filter-grid">
+            <label data-i18n="search.bathroom"
+                >Санузел
+                <select name="bathroom">
+                    <option value="" data-i18n="search.any">Любой</option>
+                    <option value="shared" data-i18n="search.bathroomShared">Совмещённый</option>
+                    <option value="separate" data-i18n="search.bathroomSeparate">Раздельный</option>
+                </select>
+            </label>
+            <label data-i18n="search.floor"
+                >Этаж
+                <input
+                    name="floor"
+                    type="number"
+                    min="0"
+                    step="1"
+                    data-i18n-placeholder="search.any"
+                    placeholder="Любой"
+                />
+            </label>
+            <label data-i18n="search.totalFloors"
+                >Этажность дома
+                <input
+                    name="totalFloors"
+                    type="number"
+                    min="1"
+                    step="1"
+                    data-i18n-placeholder="search.any"
+                    placeholder="Любая"
+                />
+            </label>
+            <label data-i18n="search.balcony"
+                >Балкон или лоджия
+                <select name="balcony">
+                    <option value="" data-i18n="search.any">Любой</option>
+                    <option value="none" data-i18n="search.balconyNone">Нет</option>
+                    <option value="balcony" data-i18n="search.balconyOnly">Балкон</option>
+                    <option value="loggia" data-i18n="search.loggia">Лоджия</option>
+                </select>
+            </label>
+            <label data-i18n="search.renovation"
+                >Ремонт
+                <select name="renovation">
+                    <option value="" data-i18n="search.any">Любой</option>
+                    <option value="none" data-i18n="search.renovationNone">Без ремонта</option>
+                    <option value="cosmetic" data-i18n="search.renovationCosmetic">
+                        Косметический
+                    </option>
+                    <option value="euro" data-i18n="search.renovationEuro">Евроремонт</option>
+                    <option value="designer" data-i18n="search.renovationDesigner">
+                        Дизайнерский
+                    </option>
+                </select>
+            </label>
+            <label data-i18n="search.builtYearFrom"
+                >Год постройки от
+                <input
+                    name="builtYearFrom"
+                    type="number"
+                    min="1800"
+                    step="1"
+                    data-i18n-placeholder="search.any"
+                    placeholder="Любой"
+                />
+            </label>
+            <label data-i18n="search.builtYearTo"
+                >Год постройки до
+                <input
+                    name="builtYearTo"
+                    type="number"
+                    min="1800"
+                    step="1"
+                    data-i18n-placeholder="search.any"
+                    placeholder="Любой"
+                />
+            </label>
+            <label data-i18n="search.parking"
+                >Парковка
+                <select name="hasParking">
+                    <option value="" data-i18n="search.any">Неважно</option>
+                    <option value="true" data-i18n="search.yes">Есть</option>
+                    <option value="false" data-i18n="search.no">Нет</option>
+                </select>
+            </label>
+            <label data-i18n="search.elevator"
+                >Лифт
+                <select name="hasElevator">
+                    <option value="" data-i18n="search.any">Неважно</option>
+                    <option value="true" data-i18n="search.yes">Есть</option>
+                    <option value="false" data-i18n="search.no">Нет</option>
+                </select>
+            </label>
+            <label data-i18n="search.furnished"
+                >Мебель
+                <select name="isFurnished">
+                    <option value="" data-i18n="search.any">Неважно</option>
+                    <option value="true" data-i18n="search.yes">Есть</option>
+                    <option value="false" data-i18n="search.no">Нет</option>
+                </select>
+            </label>
+            <label data-i18n="search.pets"
+                >Можно с животными
+                <select name="petsAllowed">
+                    <option value="" data-i18n="search.any">Неважно</option>
+                    <option value="true" data-i18n="search.yes">Да</option>
+                    <option value="false" data-i18n="search.no">Нет</option>
+                </select>
+            </label>
+        </div>
+    </details>
+
+    <dialog
+        class="location-dialog"
+        data-location-dialog
+        data-i18n-aria-label="search.dialog"
+        aria-label="Выбор города и района"
+    >
+        <div class="location-dialog-content">
+            <label class="location-query-label">
+                <span class="visually-hidden" data-i18n="search.searchLabel"
+                    >Поиск по городу, району или микрорайону</span
+                >
+                <input
+                    type="search"
+                    data-location-query
+                    data-i18n-placeholder="search.searchPlaceholder"
+                    placeholder="Поиск по городу, району, микрорайону"
+                    autocomplete="off"
+                />
+                <span aria-hidden="true">⌕</span>
+            </label>
+            <div class="location-columns">
+                <div
+                    class="location-list"
+                    data-city-list
+                    role="listbox"
+                    data-i18n-aria-label="search.cities"
+                    aria-label="Города и области"
+                ></div>
+                <div
+                    class="location-list"
+                    data-district-list
+                    role="listbox"
+                    data-i18n-aria-label="search.districts"
+                    aria-label="Районы"
+                ></div>
+            </div>
+            <div class="location-dialog-actions">
+                <button
+                    class="location-confirm"
+                    type="button"
+                    data-location-confirm
+                    data-i18n="search.select"
+                >
+                    Выбрать
+                </button>
+                <button
+                    class="location-cancel"
+                    type="button"
+                    data-location-cancel
+                    data-i18n="search.cancel"
+                >
+                    Отмена
+                </button>
+            </div>
+        </div>
+    </dialog>
+</form>

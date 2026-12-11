@@ -1,0 +1,75 @@
+.catalog-pagination {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    margin: 24px 0 42px;
+    padding-bottom: 3px;
+}
+.catalog-pagination > * {
+    flex: 0 0 auto;
+    min-width: 40px;
+    height: 40px;
+    margin-left: -1px;
+    border: 1px solid #e1e7e3;
+    background: #fff;
+    color: #2678ca;
+    font-size: 13px;
+    line-height: 38px;
+    text-align: center;
+}
+.catalog-pagination > *:first-child {
+    margin-left: 0;
+    border-radius: 4px 0 0 4px;
+}
+.catalog-pagination > *:last-child {
+    border-radius: 0 4px 4px 0;
+}
+.catalog-page-button {
+    padding: 0 12px;
+    cursor: pointer;
+}
+.catalog-page-button:hover {
+    position: relative;
+    background: #f4f8f5;
+    color: #1b674f;
+}
+.catalog-page-button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid #3d8d74;
+    outline-offset: -2px;
+}
+.catalog-page-button.is-current {
+    position: relative;
+    z-index: 1;
+    background: #d9edf9;
+    border-color: #bddced;
+    color: #2d5263;
+}
+.catalog-page-gap {
+    color: #55665e;
+}
+.catalog-page-previous,
+.catalog-page-next {
+    font-weight: 600;
+}
+.catalog-page-previous {
+    padding-inline: 14px;
+}
+@media (max-width: 700px) {
+    .catalog-pagination {
+        margin: 18px 0 30px;
+    }
+    .catalog-pagination > * {
+        min-width: 36px;
+        height: 36px;
+        line-height: 34px;
+        font-size: 12px;
+    }
+    .catalog-page-button {
+        padding-inline: 10px;
+    }
+    .catalog-page-previous {
+        padding-inline: 11px;
+    }
+}

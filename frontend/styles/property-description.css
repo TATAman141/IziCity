@@ -1,0 +1,19 @@
+.property-description-block {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid #e6e6e6;
+}
+
+.property-description-block h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.property-description-block p {
+    max-width: 860px;
+    margin: 0;
+    color: #69717a;
+    font-size: 13px;
+    line-height: 1.75;
+}

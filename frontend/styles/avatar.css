@@ -1,0 +1,54 @@
+.user-avatar {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e8edf3;
+    color: #7d8998;
+    font-weight: 600;
+}
+.avatar-initial {
+    display: block;
+    line-height: 1;
+}
+.avatar-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+.header-actions .account-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #52615a;
+    font-size: 12px;
+}
+.user-avatar.header-avatar {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e2e6eb;
+    font-size: 13px;
+}
+.user-avatar.owner-avatar {
+    position: absolute;
+    top: 15px;
+    right: 16px;
+    width: 39px;
+    height: 39px;
+    border: 4px solid #f2f4f6;
+    background: #d7dce3;
+    color: #7d8794;
+    font-size: 15px;
+}
+.user-avatar.profile-avatar {
+    width: 112px;
+    height: 112px;
+    border: 1px solid #dfe4e9;
+    font-size: 38px;
+}
